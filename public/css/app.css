@@ -109,3 +109,10 @@ td {
 .inline-form {
     display: inline;
 }
+.form-group input[type="password"] { width: 100%; max-width: 400px; padding: 6px; }
+
+.navbar .user-info { color: #d1d5db; margin-left: 20px; font-size: 14px; }
+.navbar .link-button {
+    background: none; border: 0; color: #ffffff; cursor: pointer;
+    font-size: 16px; font-family: inherit; margin-left: 20px; padding: 0;
+}
