@@ -12,6 +12,9 @@
                 <th>Fee</th>
                 <th>Difficulty</th>
                 <th>Active</th>
+                @if(auth()->user()->role === 'admin')
+                    <th>Owner</th>
+                @endif
                 <th>Actions</th>
             </tr>
         </thead>
@@ -24,6 +27,9 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                    @if(auth()->user()->role === 'admin')
+                        <td>{{ $course->user->name }} (ID {{ $course->user_id }})</td>
+                    @endif
                     <td>
                         <a href="{{ route('courses.show', $course) }}">View</a>
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
@@ -32,7 +38,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="8">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>
