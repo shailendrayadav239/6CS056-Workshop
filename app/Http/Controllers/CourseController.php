@@ -20,6 +20,39 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    /**
+     * JSON search endpoint used by the Fetch API on the course page.
+     * Normal users only search their own courses; admins search all.
+     */
+    public function search(Request $request)
+    {
+        $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
+        $isAdmin = $user->role === 'admin';
+
+        $query = $isAdmin
+            ? Course::with('user')
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get()->map(fn (Course $course) => [
+            'id' => $course->id,
+            'name' => $course->name,
+            'duration' => $course->duration,
+            'fee' => (float) $course->fee,
+            'difficulty' => $course->difficulty,
+            'is_active' => $course->is_active,
+            'owner' => $isAdmin
+                ? ($course->user?->name . ' (ID ' . $course->user_id . ')')
+                : null,
+        ]);
+
+        return response()->json(['courses' => $courses]);
+    }
+
     public function create()
     {
         return view('course.create');
@@ -27,7 +60,6 @@ class CourseController extends Controller
 
     public function store(Request $request)
     {
-        // The owner is the logged-in user; user_id is never taken from the browser.
         $course = $request->user()->courses()->create($request->validate($this->rules()));
 
         return redirect()
