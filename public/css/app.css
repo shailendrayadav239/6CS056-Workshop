@@ -116,3 +116,7 @@ td {
     background: none; border: 0; color: #ffffff; cursor: pointer;
     font-size: 16px; font-family: inherit; margin-left: 20px; padding: 0;
 }
+.form-group input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+
+#student-pagination { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
